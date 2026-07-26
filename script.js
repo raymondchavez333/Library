@@ -1,36 +1,35 @@
 let myLibrary = [];
 
-function Book (title, author, pages, read){
+class Book {
+    constructor(title, author, pages, read){
+        this.title = title;
+        this.author = author;
+        this.pages = pages;
+        
+        if(read === true){
+            this.read = "read";
+        }
 
-    if(!new.target) {
-        throw Error("You must use the 'new' operator to call the constructor");
+        if(read === false){
+            this.read = "not read";
+        }
     }
-    this.title = title;
-    this.author = author;
-    this.pages = pages;
     
-    if(read === true){
-        this.read = "read";
-    }
+    id = crypto.randomUUID();
 
-    if(read === false){
-        this.read = "not read";
-    }
-
-    this.id = crypto.randomUUID();
-
-    this.info = function(){
+    info = () => {
         return (`${this.title} by ${this.author}, ${this.pages}, ${this.read}, ${this.id}`);
     }
+
+    readStatus = () => {
+        if(this.read === "read"){
+            this.read = "not read";
+        }else{
+            this.read = "read";
+        }
+    };
 }
 
-Book.prototype.readStatus = function (){
-    if(this.read === "read"){
-        this.read = "not read";
-    }else{
-        this.read = "read";
-    }
-};
 
 function addBookToLibrary(book){
     myLibrary.push(book);
