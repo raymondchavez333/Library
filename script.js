@@ -60,6 +60,8 @@ const confirmBtn = favDialog.querySelector("#confirmBtn");
 const form = document.querySelector("form");
 const cancel = document.getElementById("cancel");
 const bot = document.querySelector(".bottom");
+const errorTitle = document.querySelector(".errorTitle");
+
 bot.setAttribute("style", "background-color: orange;");
 
 // "Show the dialog" button opens the <dialog> modally
@@ -71,76 +73,97 @@ showButton.addEventListener("click", () => {
 
 // });
 
+title.addEventListener("input", () => {
+    errorTitle.textContent = "";
+    errorTitle.setAttribute("style", "padding: 0;");
+    if(title.value === ""){
+        // errorTitle.textContent = "Please input a title.";
+        // errorTitle.setAttribute("style", "padding: 0.3em");
+        showTitleError();
+    }
+});
 
 form.addEventListener("submit", (event) => {
-//   let book = new Book(title, author, pages, )
-  const data = new FormData(form);
-  let read = true;
-  for (const [key, value] of data) {
-    // console.log(`${entry[0]}`);
-    if(value === "no") {
-        read = false;
-    }
-  }
 
-  const book = new Book(title.value, author.value, pages.value, read);
-  addBookToLibrary(book);
-//   console.log(myLibrary);
-  
-    let card = document.createElement("div");
-    card.setAttribute("class", "card");
-    card.setAttribute("style", "width: 180px; height: 250px; background-color: white; border-color: black; display: grid; grid-template-rows: 2fr 2fr 1fr 1fr 1fr 1fr");
-    card.setAttribute("data-id", `${book.id}`);
-    let titleInfo = document.createElement("div");
-    titleInfo.setAttribute("class", "title");
-    titleInfo.setAttribute("style", "text-align: center;");
-    titleInfo.textContent = `${book.title}`;
-    card.appendChild(titleInfo);
-    let authorInfo = document.createElement("div");
-    authorInfo.setAttribute("class", "author");
-    authorInfo.setAttribute("style", "text-align: center;");
-    authorInfo.textContent = `${book.author}`;
-    card.appendChild(authorInfo);
-    let pagesInfo = document.createElement("div");
-    pagesInfo.setAttribute("class", "pages");
-    pagesInfo.setAttribute("style", "text-align: center;");
-    pagesInfo.textContent = `${book.pages}`;
-    card.appendChild(pagesInfo);
-    let readInfo = document.createElement("div");
-    readInfo.setAttribute("class", "read");
-    readInfo.setAttribute("style", "text-align: center;");
-    readInfo.textContent = `${book.read}`;
-    card.appendChild(readInfo);
-    let remove = document.createElement("button");
-    remove.setAttribute("class", "remove");
-    remove.textContent = "Remove";
-    card.appendChild(remove);
-    let add = document.createElement("button");
-    add.setAttribute("class", "add");
-    add.textContent = "Click to change reading status";
-    card.append(add); 
-    add.addEventListener("click", () => {
-        book.readStatus();
-        console.log(myLibrary);
-        readInfo.textContent = `${book.read}`;
-    });
-    bot.appendChild(card);
-    remove.addEventListener("click", () => {
-        // console.log(myLibrary);
-        let newLibrary = myLibrary.filter(item => {
-            return item.id !== book.id;
-        });
-        myLibrary = newLibrary;
-        bot.removeChild(card);
-    });
-   
-  event.preventDefault(); 
-  favDialog.close(); 
+    if(title.validity.valueMissing){
+        // errorTitle.textContent = "Please input a title.";
+        // errorTitle.setAttribute("style", "padding: 0.3em");
+        showTitleError();
+        event.preventDefault();
+    }else{
+        //   let book = new Book(title, author, pages, )
+        const data = new FormData(form);
+        let read = true;
+        for (const [key, value] of data) {
+            // console.log(`${entry[0]}`);
+            if(value === "no") {
+                read = false;
+            }
+        }
+
+        const book = new Book(title.value, author.value, pages.value, read);
+        addBookToLibrary(book);
+        //   console.log(myLibrary);
+        
+            let card = document.createElement("div");
+            card.setAttribute("class", "card");
+            card.setAttribute("style", "width: 180px; height: 250px; background-color: white; border-color: black; display: grid; grid-template-rows: 2fr 2fr 1fr 1fr 1fr 1fr");
+            card.setAttribute("data-id", `${book.id}`);
+            let titleInfo = document.createElement("div");
+            titleInfo.setAttribute("class", "title");
+            titleInfo.setAttribute("style", "text-align: center;");
+            titleInfo.textContent = `${book.title}`;
+            card.appendChild(titleInfo);
+            let authorInfo = document.createElement("div");
+            authorInfo.setAttribute("class", "author");
+            authorInfo.setAttribute("style", "text-align: center;");
+            authorInfo.textContent = `${book.author}`;
+            card.appendChild(authorInfo);
+            let pagesInfo = document.createElement("div");
+            pagesInfo.setAttribute("class", "pages");
+            pagesInfo.setAttribute("style", "text-align: center;");
+            pagesInfo.textContent = `${book.pages}`;
+            card.appendChild(pagesInfo);
+            let readInfo = document.createElement("div");
+            readInfo.setAttribute("class", "read");
+            readInfo.setAttribute("style", "text-align: center;");
+            readInfo.textContent = `${book.read}`;
+            card.appendChild(readInfo);
+            let remove = document.createElement("button");
+            remove.setAttribute("class", "remove");
+            remove.textContent = "Remove";
+            card.appendChild(remove);
+            let add = document.createElement("button");
+            add.setAttribute("class", "add");
+            add.textContent = "Click to change reading status";
+            card.append(add); 
+            add.addEventListener("click", () => {
+                book.readStatus();
+                console.log(myLibrary);
+                readInfo.textContent = `${book.read}`;
+            });
+            bot.appendChild(card);
+            remove.addEventListener("click", () => {
+                // console.log(myLibrary);
+                let newLibrary = myLibrary.filter(item => {
+                    return item.id !== book.id;
+                });
+                myLibrary = newLibrary;
+                bot.removeChild(card);
+            });
+            
+            event.preventDefault(); 
+            favDialog.close(); 
+    }
+
 });
 
 cancel.addEventListener("click", (event) => {
     favDialog.close(); 
 });
 
-
+function showTitleError (){
+    errorTitle.textContent = "Please input a title.";
+    errorTitle.setAttribute("style", "padding: 0.3em");
+}
 
