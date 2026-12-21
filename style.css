@@ -64,7 +64,7 @@ input:focus:invalid {
   outline: none;
 }
 
-.errorTitle {
+.errorTitle ,.errorAuthor {
   width: 100%;
   padding: 0;
 
