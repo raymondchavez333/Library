@@ -58,6 +58,7 @@ const author = document.getElementById("author");
 const pages = document.getElementById("pages");
 const confirmBtn = favDialog.querySelector("#confirmBtn");
 const form = document.querySelector("form");
+const cancel = document.getElementById("cancel");
 const bot = document.querySelector(".bottom");
 bot.setAttribute("style", "background-color: orange;");
 
@@ -71,7 +72,7 @@ showButton.addEventListener("click", () => {
 // });
 
 
-confirmBtn.addEventListener("click", (event) => {
+form.addEventListener("submit", (event) => {
 //   let book = new Book(title, author, pages, )
   const data = new FormData(form);
   let read = true;
@@ -137,6 +138,9 @@ confirmBtn.addEventListener("click", (event) => {
   favDialog.close(); 
 });
 
+cancel.addEventListener("click", (event) => {
+    favDialog.close(); 
+});
 
 
 
