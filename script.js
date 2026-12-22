@@ -62,6 +62,7 @@ const cancel = document.getElementById("cancel");
 const bot = document.querySelector(".bottom");
 const errorTitle = document.querySelector(".errorTitle");
 const errorAuthor = document.querySelector(".errorAuthor");
+const errorPages = document.querySelector(".errorPages");
 
 bot.setAttribute("style", "background-color: orange;");
 
@@ -91,6 +92,20 @@ author.addEventListener("input", () => {
         // errorTitle.textContent = "Please input a title.";
         // errorTitle.setAttribute("style", "padding: 0.3em");
         showAuthorError();
+    }
+});
+
+pages.addEventListener("input", () => {
+    errorPages.textContent = "";
+    errorPages.setAttribute("style", "padding: 0;");
+
+    if(pages.value === ""){
+        // errorTitle.textContent = "Please input a title.";
+        // errorTitle.setAttribute("style", "padding: 0.3em");
+        showPagesError();
+    }
+    if(pages.value < 1  && pages.value !== ""){
+        showPagesError();
     }
 });
 
@@ -169,6 +184,12 @@ form.addEventListener("submit", (event) => {
     }else if(author.validity.valueMissing){
         showAuthorError();
         event.preventDefault();
+    }else if (pages.validity.valueMissing){
+        showPagesError();
+        event.preventDefault();
+    }else if (pages.validity.rangeUnderflow){
+        showPagesError();
+        event.preventDefault();
     }else{
         //   let book = new Book(title, author, pages, )
         cardDisplay();
@@ -191,4 +212,14 @@ function showTitleError (){
 function showAuthorError (){
     errorAuthor.textContent = "Please input an author name.";
     errorAuthor.setAttribute("style", "padding: 0.3em");
+}
+
+function showPagesError (){
+    errorPages.textContent = "Please input a number of pages.";
+    errorPages.setAttribute("style", "padding: 0.3em");
+
+    if (pages.value < 1 && pages.value !== ""){
+        errorPages.textContent = "Please input a number not less than 1.";
+        errorPages.setAttribute("style", "padding: 0.3em");
+    }
 }
